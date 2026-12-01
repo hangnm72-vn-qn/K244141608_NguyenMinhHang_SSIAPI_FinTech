@@ -1,29 +1,40 @@
-# Portfolio Risk Advisor
+# PORTFOLIO RISK ADVISOR
+### The Market Atlas – Portfolio Risk Analysis System
 
-Ứng dụng hỗ trợ theo dõi, phân tích và đánh giá rủi ro danh mục đầu tư chứng khoán, sử dụng dữ liệu thị trường từ SSI FastConnect API.
+Ứng dụng hỗ trợ theo dõi, phân tích và đánh giá rủi ro danh mục đầu tư chứng khoán, sử dụng dữ liệu thị trường từ **SSI FastConnect API**.
 
-## 1. Giới thiệu
+## 1. Giới thiệu dự án
 
-**Portfolio Risk Advisor** là dự án học thuật thuộc lĩnh vực FinTech, hướng đến hỗ trợ người dùng quản lý thông tin danh mục và đánh giá các yếu tố rủi ro trong quá trình đầu tư chứng khoán.
+**Portfolio Risk Advisor** là dự án học thuật thuộc lĩnh vực Công nghệ tài chính (FinTech), được xây dựng nhằm hỗ trợ người dùng quản lý thông tin danh mục và đánh giá mức độ rủi ro thông qua các phương pháp phân tích định lượng.
 
-Ứng dụng được xây dựng bằng Python và Streamlit, sử dụng dữ liệu giá lịch sử để tính toán các chỉ số như:
+Ứng dụng sử dụng dữ liệu giá chứng khoán lịch sử kết hợp với thông tin nắm giữ và giao dịch để tính toán, trực quan hóa các chỉ số rủi ro.
 
-- HHI – chỉ số đo lường mức độ tập trung danh mục.
-- Annualized Volatility – biến động danh mục quy năm.
-- Maximum Drawdown (MDD) – mức sụt giảm tối đa.
-- Value at Risk (VaR) – giá trị rủi ro ước tính.
-- Risk Contribution – mức đóng góp rủi ro của từng tài sản.
-- Liquidity – khả năng thanh khoản của các vị thế.
+### Các chỉ số phân tích chính
 
-Hệ thống sử dụng SSI FastConnect API để lấy dữ liệu thị trường, SQLite để lưu trữ dữ liệu và Plotly để trực quan hóa kết quả.
+- **HHI (Herfindahl–Hirschman Index):** Đánh giá mức độ tập trung danh mục.
+- **Annualized Volatility:** Đo lường biến động danh mục quy năm.
+- **Maximum Drawdown (MDD):** Xác định mức sụt giảm tối đa.
+- **Value at Risk (VaR):** Ước tính mức tổn thất tiềm năng ở mức tin cậy xác định.
+- **Risk Contribution:** Đánh giá mức đóng góp rủi ro của từng tài sản.
+- **Liquidity Analysis:** Hỗ trợ đánh giá khả năng thanh khoản của các vị thế.
 
-**Phạm vi sử dụng:** Ứng dụng phục vụ mục đích học tập và nghiên cứu, không phải công cụ tư vấn đầu tư, không kết nối tài khoản giao dịch và không thực hiện đặt lệnh mua hoặc bán chứng khoán.
+## 2. Chức năng chính
 
-## 2. Công nghệ sử dụng
+Hệ thống gồm các khu vực chức năng:
+
+1. **Tổng quan:** Hiển thị thông tin tổng hợp về danh mục và trạng thái dữ liệu.
+2. **Phân tích rủi ro:** Tính toán và trực quan hóa các chỉ số rủi ro danh mục.
+3. **Điều cần chú ý:** Tổng hợp các cảnh báo liên quan đến mức độ rủi ro và chất lượng dữ liệu.
+4. **Dữ liệu thị trường:** Tải danh sách chứng khoán VN100 từ SSI và đồng bộ dữ liệu giá lịch sử.
+5. **Danh mục:** Quản lý thông tin vị thế và giao dịch được nhập vào hệ thống.
+
+Quy trình tải danh sách chứng khoán và đồng bộ dữ liệu giá được thực hiện qua hai thao tác riêng biệt.
+
+## 3. Công nghệ sử dụng
 
 | Công nghệ | Vai trò |
 |---|---|
-| Python | Ngôn ngữ lập trình chính |
+| Python | Ngôn ngữ lập trình |
 | Streamlit | Xây dựng giao diện web |
 | Pandas, NumPy | Xử lý dữ liệu và tính toán định lượng |
 | Plotly | Trực quan hóa dữ liệu |
@@ -31,22 +42,18 @@ Hệ thống sử dụng SSI FastConnect API để lấy dữ liệu thị trư�
 | SSI FastConnect API | Truy xuất dữ liệu thị trường |
 | Pytest | Kiểm thử tự động |
 
-## 3. Cấu trúc dự án
+## 4. Cấu trúc dự án
 
 ```text
 MSSV_HoTen_NEOAPI_FinTech/
 │
-├── .streamlit/
-│   └── config.toml
-│
 ├── evidence/
-│   ├── pytest_result.txt
-│   └── kiem_chung_doc_lap.txt
+│   └── pytest_result.txt
 │
 ├── scripts/
+│   └── manual_test_multi_asset.py
 │
 ├── src/
-│   ├── __init__.py
 │   ├── app.py
 │   ├── portfolio_store.py
 │   ├── risk_engine.py
@@ -54,121 +61,175 @@ MSSV_HoTen_NEOAPI_FinTech/
 │   └── universe.py
 │
 ├── tests/
+│   ├── conftest.py
+│   ├── fake_ui.py
+│   ├── helpers.py
+│   ├── manual_test_multi_asset.py
+│   ├── test_refresh_hose.py
+│   ├── test_risk_edge_cases.py
+│   ├── test_risk_engine.py
+│   ├── test_securities.py
+│   ├── test_ui_smoke.py
+│   └── test_universe.py
 │
 ├── .env.example
 ├── .gitignore
 ├── README.md
-├── requirements.txt
-└── kiem_tra_doc_lap.py
+├── kiem_tra_doc_lap.py
+└── requirements.txt
 ```
 
-*Lưu ý: Cấu trúc trên mô tả các thành phần chính. Các thư mục dữ liệu và tệp phát sinh trong quá trình vận hành không nhất thiết được đóng gói cùng mã nguồn.*
+Các tệp database, dữ liệu cá nhân, khóa API và file phát sinh trong quá trình chạy không được đóng gói trong mã nguồn bàn giao.
 
-## 4. Yêu cầu môi trường
+## 5. Yêu cầu môi trường
 
-- Windows 10/11 hoặc hệ điều hành có hỗ trợ Python.
+- Windows 10/11 hoặc hệ điều hành hỗ trợ Python.
 - Python 3.12 được khuyến nghị.
-- Kết nối Internet để truy xuất dữ liệu từ SSI FastConnect API.
-- Để thực hiện chức năng đồng bộ dữ liệu thị trường trực tiếp, người dùng cần có SSI FastConnect API Key và API Secret hợp lệ. Mã nguồn được cung cấp không bao gồm thông tin xác thực hoặc cơ sở dữ liệu cá nhân.
+- Kết nối Internet khi sử dụng chức năng truy xuất dữ liệu thị trường.
+- SSI FastConnect API Key và API Secret hợp lệ nếu muốn đồng bộ dữ liệu trực tiếp.
 
-## 5. Cài đặt
+**Lưu ý:** Mã nguồn bàn giao không bao gồm thông tin xác thực SSI hoặc database cá nhân. Người sử dụng cần tự cấu hình thông tin API hợp lệ để sử dụng chức năng đồng bộ dữ liệu trực tiếp.
+
+## 6. Cài đặt dự án
+
+Mở PowerShell hoặc Terminal tại thư mục gốc dự án.
 
 ### Bước 1. Tạo môi trường ảo
 
-Tại thư mục gốc dự án, mở Terminal và chạy:
-
-```bash
+```powershell
 python -m venv .venv
 ```
 
 ### Bước 2. Kích hoạt môi trường ảo
 
-Windows PowerShell:
+Trên Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Nếu PowerShell chặn việc kích hoạt môi trường ảo, có thể chạy trực tiếp các lệnh Python bằng đường dẫn `.venv\Scripts\python.exe` mà không cần kích hoạt.
+Nếu PowerShell không cho phép kích hoạt môi trường ảo, có thể cấu hình quyền thực thi phù hợp hoặc sử dụng trực tiếp Python trong thư mục `.venv\Scripts`.
 
 ### Bước 3. Cài đặt thư viện
 
-```bash
-python -m pip install -r requirements.txt
+```powershell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
-## 6. Cấu hình SSI FastConnect API
+## 7. Cấu hình SSI FastConnect API
 
-1. Sao chép `.env.example` thành một tệp mới có tên `.env` tại thư mục gốc dự án.
-2. Mở `.env` và điền API Key, API Secret được SSI cấp.
+Để sử dụng chức năng đồng bộ dữ liệu thị trường:
 
-Nội dung minh họa:
+**Bước 1:** Sao chép tệp `.env.example` tại thư mục gốc và đổi tên bản sao thành `.env`.
 
-```dotenv
+**Bước 2:** Mở `.env` và điền thông tin xác thực SSI được cấp.
+
+Ví dụ cấu trúc:
+
+```env
 SSI_API_KEY=your_actual_api_key
 SSI_API_SECRET=your_actual_api_secret
 ```
 
 **Lưu ý bảo mật:**
-- Không chia sẻ API Key và API Secret.
-- Không đưa tệp `.env` lên GitHub hoặc gửi kèm trong ZIP bàn giao.
-- Chỉ sử dụng `.env.example` với các giá trị trống khi chia sẻ mã nguồn.
 
-## 7. Khởi chạy ứng dụng
+- Không chia sẻ API Key và API Secret.
+- Không tải tệp `.env` lên GitHub.
+- Không đưa thông tin xác thực vào file ZIP bàn giao.
+- Chỉ sử dụng `.env.example` với giá trị minh họa khi chia sẻ mã nguồn.
+
+## 8. Khởi chạy ứng dụng
 
 Tại thư mục gốc dự án, chạy:
 
-```bash
+```powershell
 python -m streamlit run src/app.py
 ```
 
-Sau khi khởi chạy, Streamlit sẽ hiển thị địa chỉ truy cập ứng dụng trên Terminal. Mở địa chỉ được cung cấp bằng trình duyệt.
+Sau khi khởi chạy, Streamlit sẽ cung cấp địa chỉ truy cập ứng dụng trên Terminal. Mở địa chỉ này bằng trình duyệt để sử dụng.
 
-### Quy trình cập nhật dữ liệu
+### Quy trình cập nhật dữ liệu thị trường
 
-1. Kiểm tra cấu hình API Key và API Secret.
-2. Sử dụng chức năng tải danh sách chứng khoán VN100.
-3. Nhấn **Đồng bộ vũ trụ** để tải dữ liệu giá lịch sử.
-4. Kiểm tra trạng thái cập nhật dữ liệu.
-5. Quản lý danh mục và xem kết quả phân tích rủi ro.
+1. Cấu hình SSI API Key và API Secret trong `.env`.
+2. Mở trang **Dữ liệu thị trường**.
+3. Thực hiện tải danh sách chứng khoán VN100.
+4. Tiếp tục nhấn **Đồng bộ vũ trụ** để tải dữ liệu giá lịch sử.
+5. Kiểm tra trạng thái cập nhật và chất lượng dữ liệu.
+6. Sử dụng dữ liệu đã đồng bộ để quản lý danh mục và phân tích rủi ro.
 
-Hai thao tác tải danh sách VN100 và đồng bộ dữ liệu giá được thực hiện riêng biệt.
+Việc tải danh sách VN100 và đồng bộ dữ liệu giá là hai thao tác riêng biệt.
 
-## 8. Dữ liệu và lưu trữ
+## 9. Dữ liệu và lưu trữ
 
-Ứng dụng sử dụng SQLite để lưu trữ thông tin chứng khoán, dữ liệu giá lịch sử, danh mục và các giao dịch được nhập vào hệ thống.
+Ứng dụng sử dụng SQLite để lưu trữ cục bộ các thông tin như:
 
-Database được sử dụng cục bộ trong thư mục `data/`. Tệp database không được đưa lên GitHub hoặc đóng gói trong phiên bản mã nguồn bàn giao.
+- Danh sách chứng khoán.
+- Dữ liệu giá lịch sử.
+- Thông tin danh mục nắm giữ.
+- Lịch sử giao dịch.
+- Nhật ký cập nhật dữ liệu.
 
-Khi sử dụng trên máy mới, người dùng cần cấu hình SSI FastConnect API và thực hiện quy trình cập nhật dữ liệu để phục vụ phân tích.
+Database được sử dụng trong thư mục `data/` của dự án và không được cung cấp trong bộ mã nguồn bàn giao.
 
-## 9. Kiểm thử
+Khi triển khai trên máy mới, người dùng cần thực hiện cấu hình môi trường và cập nhật dữ liệu thị trường trước khi sử dụng các chức năng phân tích phụ thuộc vào dữ liệu lịch sử.
 
-Để chạy toàn bộ kiểm thử tự động, sử dụng lệnh:
+## 10. Kiểm thử và kiểm chứng
 
-```bash
+### 10.1. Kiểm thử tự động
+
+Để chạy toàn bộ bộ kiểm thử:
+
+```powershell
 python -m pytest -v
 ```
 
-Để kiểm chứng độc lập các chỉ số rủi ro bằng script riêng:
+Kết quả kiểm thử được lưu trong:
 
-```bash
+```text
+evidence/pytest_result.txt
+```
+
+Tại thời điểm hoàn thiện dự án, bộ kiểm thử ghi nhận **55 tests passed**.
+
+### 10.2. Kiểm chứng độc lập
+
+Dự án có script kiểm chứng độc lập các chỉ số rủi ro:
+
+```powershell
 python -X utf8 kiem_tra_doc_lap.py
 ```
 
-Script kiểm chứng độc lập sử dụng dữ liệu SQLite đã được đồng bộ và danh mục mẫu được khai báo trong mã nguồn.
+Script sử dụng database SQLite đã được đồng bộ và danh mục mẫu được khai báo trong mã nguồn để tính toán độc lập các chỉ số như giá trị danh mục, tỷ trọng, HHI, biến động năm, MDD, VaR và đóng góp rủi ro.
 
-## 10. Xử lý một số lỗi thường gặp
+**Điều kiện:** Cần có database đã được khởi tạo và chứa dữ liệu giá lịch sử phù hợp. Script này không thay thế bước cài đặt và đồng bộ dữ liệu ban đầu.
 
-- **Thiếu API Key hoặc API Secret:** Kiểm tra tệp `.env` và tên các biến cấu hình.
-- **Không kết nối được SSI:** Kiểm tra Internet, thông tin xác thực và khả năng truy cập dịch vụ SSI.
-- **Chưa có dữ liệu giá:** Thực hiện tải danh sách chứng khoán và nhấn đồng bộ dữ liệu giá.
-- **Thiếu dữ liệu khi kiểm chứng độc lập:** Đảm bảo database đã được khởi tạo và có dữ liệu giá của các mã được khai báo trong script.
+## 11. Một số lưu ý khi sử dụng
 
-## 11. Tác giả
+- Nếu thiếu API Key hoặc API Secret, kiểm tra lại tệp `.env` và tên biến cấu hình.
+- Nếu không kết nối được SSI, kiểm tra kết nối Internet, thông tin xác thực và khả năng truy cập dịch vụ.
+- Nếu chưa có dữ liệu giá, thực hiện tải danh sách chứng khoán và đồng bộ dữ liệu.
+- Nếu script kiểm chứng độc lập báo thiếu dữ liệu, cần kiểm tra database và lịch sử giá của các mã chứng khoán được sử dụng.
+- Kết quả phân tích phụ thuộc vào chất lượng, phạm vi và thời điểm cập nhật dữ liệu đầu vào.
 
+## 12. Phạm vi và giới hạn hệ thống
+
+Portfolio Risk Advisor được phát triển phục vụ mục đích học tập, nghiên cứu và hỗ trợ tự đánh giá rủi ro danh mục.
+
+Hệ thống:
+
+- Không kết nối trực tiếp với tài khoản giao dịch chứng khoán của người dùng.
+- Không thực hiện đặt, sửa hoặc hủy lệnh mua bán.
+- Không đưa ra khuyến nghị mua hoặc bán chứng khoán.
+- Không thay thế quyết định đầu tư hoặc tư vấn tài chính chuyên nghiệp.
+
+## 13. Thông tin dự án
 **Nguyễn Minh Hằng**
 
 Dự án học thuật – Công nghệ tài chính  
 Khoa Tài chính – Ngân hàng  
 Trường Đại học Kinh tế – Luật, ĐHQG-HCM
+
+---
+*Portfolio Risk Advisor – A FinTech academic project for portfolio risk analysis and assessment.*
+
