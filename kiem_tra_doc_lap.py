@@ -1,9 +1,7 @@
-
-import sqlite3
 import numpy as np
 import pandas as pd
 
-DB_PATH = "data/portfolio_risk_advisor.db"
+CSV_PATH = "data_sample/prices_sample.csv"
 
 symbols = ["DXG", "MSN", "VPL", "HAG"]
 
@@ -14,38 +12,14 @@ quantities = {
     "HAG": 100,
 }
 
-# 1. Đọc dữ liệu giá từ SQLite
-with sqlite3.connect(DB_PATH) as conn:
-    prices_raw = pd.read_sql_query(
-        """
-        SELECT symbol, trading_date, close
-        FROM price_history
-        WHERE symbol IN ('DXG', 'MSN', 'VPL', 'HAG')
-        ORDER BY trading_date
-        """,
-        conn
-    )
-
-if prices_raw.empty:
-    raise ValueError("Không tìm thấy dữ liệu giá trong database.")
-
-prices_raw["trading_date"] = pd.to_datetime(
-    prices_raw["trading_date"],
-    format="%Y/%m/%d"
-)
-
-prices = prices_raw.pivot(
-    index="trading_date",
-    columns="symbol",
-    values="close"
-)
-
+# Đọc dữ liệu mẫu, không cần database cá nhân
+prices = pd.read_csv(CSV_PATH, index_col="trading_date")
+prices.index = pd.to_datetime(prices.index)
 prices = prices.reindex(columns=symbols).sort_index()
-prices = prices.ffill(limit=2)
 
-if prices.iloc[-1].isna().any():
-    raise ValueError("Thiếu giá mới nhất của một hoặc nhiều mã.")
-
+if prices.empty or prices.isna().any().any():
+    raise ValueError("Dữ liệu mẫu bị thiếu hoặc không hợp lệ.")
+    
 # 2. Tính lợi suất trên các phiên chung
 returns = prices.pct_change(fill_method=None)
 returns = returns.dropna(how="any")
